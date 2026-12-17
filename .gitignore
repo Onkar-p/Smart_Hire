@@ -1,0 +1,65 @@
+
+# Virtual Environment
+smarthire_env/
+venv/
+env/
+
+# Environment Variables and Secrets
+.env
+.env.*
+!.env.example
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Uploaded Resumes (Private User Data)
+uploads/
+*.pdf
+*.docx
+
+# Temporary Files
+*.tmp
+*.temp
+temp/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Machine Learning Generated Files
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# Database Files
+*.db
+*.sqlite3
+
+# Build Files
+build/
+dist/
+*.egg-info/
+
+# Node Modules (if used later)
+node_modules/

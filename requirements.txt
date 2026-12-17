@@ -1,0 +1,15 @@
+
+Flask
+Flask-SQLAlchemy
+Flask-Login
+PyMySQL
+python-dotenv
+PyMuPDF
+python-docx
+pandas
+numpy
+scikit-learn
+nltk
+email-validator
+Werkzeug
+pytest
