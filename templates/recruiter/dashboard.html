@@ -1,0 +1,23 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recruiter Dashboard | SmartHire</title>
+</head>
+<body>
+
+    <h1>Welcome, {{ user.name }}!</h1>
+
+    <h2>Recruiter Dashboard</h2>
+
+    <ul>
+        <li><a href="#">Post New Job</a></li>
+        <li><a href="#">Manage Jobs</a></li>
+        <li><a href="#">View Applicants</a></li>
+        <li><a href="#">Scan Candidate Resumes</a></li>
+    </ul>
+
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+</body>
+</html>
