@@ -1,44 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartHire | Login</title>
+    <title>Sign in · SmartHire</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Crect%20width=%22100%22%20height=%22100%22%20rx=%2222%22%20fill=%22%230a2c9e%22/%3E%3Cpath%20d=%22M39.9%2017C26%2022%2014%2030%2015.2%2039C16.5%2046%2028%2051.5%2042%2056C50%2058.6%2056%2061%2060%2063.5C64%2066%2065.5%2070%2062.2%2076C59.5%2080.5%2054.5%2083.8%2049.4%2085.6C60%2084%2068%2079.5%2071%2070C72.5%2066.5%2072%2064%2070.2%2061C66%2054%2054%2048%2040%2040.3C34%2037%2030.5%2032%2030.6%2026.5C30.7%2022%2034%2019%2039.9%2017Z%22%20fill=%22%23ffa90f%22/%3E%3Ccircle%20cx=%2251%22%20cy=%2221.4%22%20r=%229%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
 </head>
+
 <body>
 
-    <h1>SmartHire Login</h1>
+<!-- SmartHire icon (drawn in code, no image file) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="smarthire-icon" viewBox="0 0 100 100">
+        <defs>
+          <linearGradient id="sh-bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1a5be0"/>
+            <stop offset="0.45" stop-color="#0a2c9e"/>
+            <stop offset="1" stop-color="#021a66"/>
+          </linearGradient>
+          <linearGradient id="sh-gold" x1="0.1" y1="0" x2="0.9" y2="1">
+            <stop offset="0" stop-color="#ffe14d"/>
+            <stop offset="0.55" stop-color="#ffa90f"/>
+            <stop offset="1" stop-color="#e8610a"/>
+          </linearGradient>
+          <linearGradient id="sh-white" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#a9bbf0"/>
+          </linearGradient>
+          <linearGradient id="sh-blue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#d4defa"/>
+            <stop offset="1" stop-color="#8aa2e6"/>
+          </linearGradient>
+        </defs>
+        <rect width="100" height="100" rx="22" fill="url(#sh-bg)"/>
+        <rect x="0.8" y="0.8" width="98.4" height="98.4" rx="21.2" fill="none" stroke="#3b82ff" stroke-opacity="0.65" stroke-width="1.6"/>
+        <path d="M74 4 C72 18 60 30 44 40 C58 33 76 22 90 14 C86 8 80 5 74 4Z" fill="#fff" fill-opacity="0.07"/>
+        <!-- secondary person -->
+        <circle cx="79.2" cy="42" r="6" fill="url(#sh-blue)"/>
+        <path d="M68.2 57 C69 51.5 73.5 48.8 79.5 48.8 C86 48.8 90.5 52.8 90.5 58 L90.5 62.8 L73.3 62.8 C71.6 60.4 70 58.6 68.2 57Z" fill="url(#sh-blue)"/>
+        <!-- main person -->
+        <circle cx="51" cy="21.4" r="8.8" fill="url(#sh-white)"/>
+        <path d="M33.2 37.6 C35.2 33 40 30.8 45.8 30.8 L44.2 43.6 Z" fill="url(#sh-white)"/>
+        <path d="M56.2 30.8 C64 31 70.3 37 70.3 44.2 C70.3 48.2 68.6 51.6 65.8 55.2 L57.4 48.4 C58.8 46.6 58.2 44 57.8 41.4 Z" fill="url(#sh-white)"/>
+        <path d="M47.8 31.8 L54.5 31.8 L52.4 34.6 L54.7 43.8 L51.3 46.5 L47.9 43.8 L50.6 34.6 Z" fill="url(#sh-white)"/>
+        <!-- white swoosh -->
+        <path d="M10.1 79.5 C20 68 33 60 42.3 59.6 C53 60.8 63 65 63.8 70 C64 74 62.5 77 59.8 79.5 C50 76 41 71 31 71 C22 71 15 74.5 10.1 79.5Z" fill="url(#sh-white)"/>
+        <!-- S ribbon -->
+        <path d="M39.9 17 C26 22 14 30 15.2 39 C16.5 46 28 51.5 42 56 C50 58.6 56 61 60 63.5 C64 66 65.5 70 62.2 76 C59.5 80.5 54.5 83.8 49.4 85.6 C60 84 68 79.5 71 70 C72.5 66.5 72 64 70.2 61 C66 54 54 48 40 40.3 C34 37 30.5 32 30.6 26.5 C30.7 22 34 19 39.9 17Z" fill="url(#sh-gold)" stroke="#031a5c" stroke-width="1.2" stroke-linejoin="round"/>
+    </symbol>
+</svg>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+<div class="page">
 
-    <form method="POST">
+    <!-- Brand panel (desktop) -->
+    <aside class="brand-panel" aria-hidden="true">
+        <div class="logo">
+            <svg class="logo-img" width="48" height="48" aria-hidden="true"><use href="#smarthire-icon"/></svg>
+            <span class="logo-name">Smart<span>Hire</span></span>
+        </div>
 
-        <input type="email"
-               name="email"
-               placeholder="Email Address"
-               required>
+        <div class="brand-copy">
+            <h2>Find the right people, faster.</h2>
+            <p>Review applicants ranked by how well their skills fit each role, and spend your time on the conversations that matter.</p>
+        </div>
 
-        <br><br>
+        <div class="brand-foot">© SmartHire</div>
+    </aside>
 
-        <input type="password"
-               name="password"
-               placeholder="Password"
-               required>
+    <!-- Form panel -->
+    <main class="form-panel">
+        <div class="form-wrap">
 
-        <br><br>
+            <div class="mobile-logo">
+                <svg class="logo-img" width="40" height="40" aria-hidden="true"><use href="#smarthire-icon"/></svg>
+                <span class="logo-name">Smart<span>Hire</span></span>
+            </div>
 
-        <button type="submit">Login</button>
+            <h1>Welcome back</h1>
+            <p class="sub">Sign in to review your candidates and open roles.</p>
 
-    </form>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
 
-    <p>New user?
-        <a href="{{ url_for('auth.register') }}">Create Account</a>
-    </p>
+            <form method="POST" id="login-form">
 
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="you@company.com"
+                           autocomplete="email"
+                           autofocus
+                           required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+                        <button type="button"
+                                class="toggle-pw"
+                                id="toggle-pw"
+                                aria-label="Show password"
+                                aria-pressed="false">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit" id="submit-btn">Sign in</button>
+
+            </form>
+
+            <p class="switch">New to SmartHire?
+                <a href="{{ url_for('auth.register') }}">Create an account</a>
+            </p>
+
+        </div>
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/login.js') }}" defer></script>
 </body>
 </html>

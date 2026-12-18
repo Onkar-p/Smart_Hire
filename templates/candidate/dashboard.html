@@ -12,15 +12,13 @@
     <h2>Candidate Dashboard</h2>
 
     <ul>
-        <li><a href="#">Upload Resume</a></li>
+        <li> <a href="{{ url_for('resume.upload_resume') }}">
+                Upload Resume
+            </a></li>
         <li><a href="#">Analyze Resume</a></li>
         <li><a href="#">Recommended Jobs</a></li>
         <li><a href="#">My Applications</a></li>
-        <li>
-            <a href="{{ url_for('resume.upload_resume') }}">
-                Upload Resume
-            </a>
-        </li>
+        
     </ul>
 
     <a href="{{ url_for('auth.logout') }}">Logout</a>
