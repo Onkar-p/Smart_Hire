@@ -1,28 +1,34 @@
- var pw = document.getElementById("password");
-    var toggle = document.getElementById("toggle-pw");
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
 
-    toggle.addEventListener("click", function () {
-        var show = pw.type === "password";
-        pw.type = show ? "text" : "password";
-        toggle.textContent = show ? "Hide" : "Show";
-        toggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
-        toggle.setAttribute("aria-pressed", String(show));
-        pw.focus();
-    });
+togglePassword.addEventListener("click", function () {
 
-    // Prevent double submits and show progress
-    var form = document.getElementById("login-form");
-    var btn = document.getElementById("submit-btn");
+    const isHidden = password.type === "password";
 
-    form.addEventListener("submit", function () {
-        btn.disabled = true;
-        btn.textContent = "Signing in…";
-    });
+    password.type = isHidden ? "text" : "password";
 
-    // Reset the button if the user comes back with the browser's back button
-    window.addEventListener("pageshow", function (e) {
-        if (e.persisted) {
-            btn.disabled = false;
-            btn.textContent = "Sign in";
-        }
-    });
+    togglePassword.textContent = isHidden ? "Hide" : "Show";
+
+    togglePassword.setAttribute(
+        "aria-label",
+        isHidden ? "Hide password" : "Show password"
+    );
+
+    togglePassword.setAttribute(
+        "aria-pressed",
+        String(isHidden)
+    );
+
+});
+
+
+// Login Button Interaction
+document.getElementById("loginForm").addEventListener("submit", function () {
+
+    const btn = document.getElementById("loginBtn");
+
+    btn.querySelector("span:first-child").textContent = "Signing in...";
+
+    btn.disabled = true;
+
+});
