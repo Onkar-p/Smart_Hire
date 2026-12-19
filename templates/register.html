@@ -1,62 +1,257 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartHire | Register</title>
+
+    <title>SmartHire | Create Account</title>
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/image.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 </head>
+
 <body>
 
-    <h1>Create SmartHire Account</h1>
+    <div class="register-wrapper">
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
-        {% for category, message in messages %}
-            <p>{{ message }}</p>
-        {% endfor %}
-    {% endwith %}
+        <!-- Left Branding Section -->
+        <section class="brand-section">
 
-    <form method="POST">
+            <a href="/" class="brand-logo">
+                <img src="{{ url_for('static', filename='images/image.png') }}" alt="SmartHire Logo">
+                <span>Smart<span class="gold">Hire</span></span>
+            </a>
 
-        <input type="text"
-               name="name"
-               placeholder="Full Name"
-               required>
+            <div class="brand-content">
+                <span class="welcome-tag">AI POWERED RECRUITMENT</span>
 
-        <br><br>
+                <h1>Build your future with <span>SmartHire.</span></h1>
 
-        <input type="email"
-               name="email"
-               placeholder="Email Address"
-               required>
+                <p>
+                    Your career journey starts here. Discover opportunities,
+                    connect with recruiters and find the perfect job match
+                    with intelligent resume analysis.
+                </p>
 
-        <br><br>
+                <div class="features">
 
-        <input type="password"
-               name="password"
-               placeholder="Password (minimum 8 characters)"
-               minlength="8"
-               required>
+                    <div class="feature">
+                        <span class="feature-icon">✦</span>
+                        <div>
+                            <h3>AI Resume Analysis</h3>
+                            <p>Discover your skills and strengths.</p>
+                        </div>
+                    </div>
 
-        <br><br>
+                    <div class="feature">
+                        <span class="feature-icon">⌕</span>
+                        <div>
+                            <h3>Smart Job Matching</h3>
+                            <p>Find opportunities that match your profile.</p>
+                        </div>
+                    </div>
 
-        <label>Select Account Type:</label>
+                    <div class="feature">
+                        <span class="feature-icon">✓</span>
+                        <div>
+                            <h3>Career Opportunities</h3>
+                            <p>Take the next step in your career.</p>
+                        </div>
+                    </div>
 
-        <select name="role" required>
-            <option value="">Select Role</option>
-            <option value="candidate">Candidate</option>
-            <option value="recruiter">Recruiter</option>
-        </select>
+                </div>
+            </div>
 
-        <br><br>
+            <div class="brand-footer">
+                © 2026 SmartHire. All rights reserved.
+            </div>
 
-        <button type="submit">Register</button>
+        </section>
 
-    </form>
 
-    <p>Already registered?
-        <a href="{{ url_for('auth.login') }}">Login</a>
-    </p>
+        <!-- Registration Form Section -->
+        <section class="form-section">
+
+            <div class="form-container">
+
+                <div class="mobile-logo">
+                    <img src="{{ url_for('static', filename='images/image.webp') }}" alt="SmartHire Logo">
+                    <span>Smart<span>Hire</span></span>
+                </div>
+
+                <div class="form-heading">
+                    <span class="form-tag">GET STARTED</span>
+                    <h2>Create your account</h2>
+                    <p>Enter your details to join SmartHire.</p>
+                </div>
+
+
+                <!-- Flask Flash Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                <div class="flash-container">
+                    {% for category, message in messages %}
+                    <div class="flash-message {{ category }}">
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+
+                <form method="POST" id="registerForm">
+
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name"
+                            required>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email address"
+                            autocomplete="email" required>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-box">
+                            <input type="password" id="password" name="password" placeholder="Create a password"
+                                minlength="8" autocomplete="new-password" required>
+
+                            <button type="button" class="toggle-password" id="togglePassword"
+                                aria-label="Show password">
+                                Show
+                            </button>
+                        </div>
+
+                        <div class="strength-track">
+                            <div id="strengthBar"></div>
+                        </div>
+
+                        <p class="strength-text" id="strengthText">
+                            Minimum 8 characters
+                        </p>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="role">Account Type</label>
+
+                        <select name="role" id="role" required>
+                            <option value="" disabled selected>
+                                Select your account type
+                            </option>
+
+                            <option value="candidate">
+                                Candidate - Looking for a job
+                            </option>
+
+                            <option value="recruiter">
+                                Recruiter - Hiring candidates
+                            </option>
+                        </select>
+                    </div>
+
+
+                    <button type="submit" class="register-btn">
+                        Create Account
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <div class="login-link">
+                    Already have an account?
+                    <a href="{{ url_for('auth.login') }}">Login here</a>
+                </div>
+
+                <p class="terms">
+                    By creating an account, you agree to use SmartHire
+                    responsibly.
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        // Show / Hide Password
+        const password = document.getElementById("password");
+        const togglePassword = document.getElementById("togglePassword");
+
+        togglePassword.addEventListener("click", function () {
+
+            if (password.type === "password") {
+                password.type = "text";
+                togglePassword.textContent = "Hide";
+                togglePassword.setAttribute("aria-label", "Hide password");
+            } else {
+                password.type = "password";
+                togglePassword.textContent = "Show";
+                togglePassword.setAttribute("aria-label", "Show password");
+            }
+
+        });
+
+
+        // Password Strength Indicator
+        const strengthBar = document.getElementById("strengthBar");
+        const strengthText = document.getElementById("strengthText");
+
+        password.addEventListener("input", function () {
+
+            const value = password.value;
+            let strength = 0;
+
+            if (value.length >= 8) strength++;
+            if (/[A-Z]/.test(value)) strength++;
+            if (/[0-9]/.test(value)) strength++;
+            if (/[^A-Za-z0-9]/.test(value)) strength++;
+
+            const levels = [
+                { width: "0%", text: "Minimum 8 characters", color: "#e5e7eb" },
+                { width: "25%", text: "Weak password", color: "#ef4444" },
+                { width: "50%", text: "Fair password", color: "#f59e0b" },
+                { width: "75%", text: "Good password", color: "#3b82f6" },
+                { width: "100%", text: "Strong password", color: "#16a34a" }
+            ];
+
+            const level = value.length === 0 ? 0 : strength;
+
+            strengthBar.style.width = levels[level].width;
+            strengthBar.style.background = levels[level].color;
+            strengthText.textContent = levels[level].text;
+
+        });
+
+
+        // Basic form validation
+        document.getElementById("registerForm").addEventListener("submit", function (e) {
+
+            if (password.value.length < 8) {
+                e.preventDefault();
+                alert("Password must contain at least 8 characters.");
+                password.focus();
+            }
+
+        });
+
+    </script>
 
 </body>
+
 </html>

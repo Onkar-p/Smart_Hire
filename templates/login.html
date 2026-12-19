@@ -15,122 +15,188 @@
 
 <body>
 
-<!-- SmartHire icon (drawn in code, no image file) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="smarthire-icon" viewBox="0 0 100 100">
-        <defs>
-          <linearGradient id="sh-bg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1a5be0"/>
-            <stop offset="0.45" stop-color="#0a2c9e"/>
-            <stop offset="1" stop-color="#021a66"/>
-          </linearGradient>
-          <linearGradient id="sh-gold" x1="0.1" y1="0" x2="0.9" y2="1">
-            <stop offset="0" stop-color="#ffe14d"/>
-            <stop offset="0.55" stop-color="#ffa90f"/>
-            <stop offset="1" stop-color="#e8610a"/>
-          </linearGradient>
-          <linearGradient id="sh-white" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ffffff"/>
-            <stop offset="1" stop-color="#a9bbf0"/>
-          </linearGradient>
-          <linearGradient id="sh-blue" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#d4defa"/>
-            <stop offset="1" stop-color="#8aa2e6"/>
-          </linearGradient>
-        </defs>
-        <rect width="100" height="100" rx="22" fill="url(#sh-bg)"/>
-        <rect x="0.8" y="0.8" width="98.4" height="98.4" rx="21.2" fill="none" stroke="#3b82ff" stroke-opacity="0.65" stroke-width="1.6"/>
-        <path d="M74 4 C72 18 60 30 44 40 C58 33 76 22 90 14 C86 8 80 5 74 4Z" fill="#fff" fill-opacity="0.07"/>
-        <!-- secondary person -->
-        <circle cx="79.2" cy="42" r="6" fill="url(#sh-blue)"/>
-        <path d="M68.2 57 C69 51.5 73.5 48.8 79.5 48.8 C86 48.8 90.5 52.8 90.5 58 L90.5 62.8 L73.3 62.8 C71.6 60.4 70 58.6 68.2 57Z" fill="url(#sh-blue)"/>
-        <!-- main person -->
-        <circle cx="51" cy="21.4" r="8.8" fill="url(#sh-white)"/>
-        <path d="M33.2 37.6 C35.2 33 40 30.8 45.8 30.8 L44.2 43.6 Z" fill="url(#sh-white)"/>
-        <path d="M56.2 30.8 C64 31 70.3 37 70.3 44.2 C70.3 48.2 68.6 51.6 65.8 55.2 L57.4 48.4 C58.8 46.6 58.2 44 57.8 41.4 Z" fill="url(#sh-white)"/>
-        <path d="M47.8 31.8 L54.5 31.8 L52.4 34.6 L54.7 43.8 L51.3 46.5 L47.9 43.8 L50.6 34.6 Z" fill="url(#sh-white)"/>
-        <!-- white swoosh -->
-        <path d="M10.1 79.5 C20 68 33 60 42.3 59.6 C53 60.8 63 65 63.8 70 C64 74 62.5 77 59.8 79.5 C50 76 41 71 31 71 C22 71 15 74.5 10.1 79.5Z" fill="url(#sh-white)"/>
-        <!-- S ribbon -->
-        <path d="M39.9 17 C26 22 14 30 15.2 39 C16.5 46 28 51.5 42 56 C50 58.6 56 61 60 63.5 C64 66 65.5 70 62.2 76 C59.5 80.5 54.5 83.8 49.4 85.6 C60 84 68 79.5 71 70 C72.5 66.5 72 64 70.2 61 C66 54 54 48 40 40.3 C34 37 30.5 32 30.6 26.5 C30.7 22 34 19 39.9 17Z" fill="url(#sh-gold)" stroke="#031a5c" stroke-width="1.2" stroke-linejoin="round"/>
-    </symbol>
-</svg>
 
-<div class="page">
+<div class="login-wrapper">
 
-    <!-- Brand panel (desktop) -->
-    <aside class="brand-panel" aria-hidden="true">
-        <div class="logo">
-            <svg class="logo-img" width="48" height="48" aria-hidden="true"><use href="#smarthire-icon"/></svg>
-            <span class="logo-name">Smart<span>Hire</span></span>
-        </div>
+    <!-- LEFT BRANDING SECTION -->
+    <section class="brand-section">
 
-        <div class="brand-copy">
-            <h2>Find the right people, faster.</h2>
-            <p>Review applicants ranked by how well their skills fit each role, and spend your time on the conversations that matter.</p>
-        </div>
+        <a href="/" class="brand-logo">
+            <img src="{{ url_for('static', filename='images/image.png') }}"
+                 alt="SmartHire Logo">
 
-        <div class="brand-foot">© SmartHire</div>
-    </aside>
+            <span>Smart<span class="gold">Hire</span></span>
+        </a>
 
-    <!-- Form panel -->
-    <main class="form-panel">
-        <div class="form-wrap">
+        <div class="brand-content">
 
-            <div class="mobile-logo">
-                <svg class="logo-img" width="40" height="40" aria-hidden="true"><use href="#smarthire-icon"/></svg>
-                <span class="logo-name">Smart<span>Hire</span></span>
+            <span class="welcome-tag">AI POWERED RECRUITMENT</span>
+
+            <h1>Welcome back to <span>SmartHire.</span></h1>
+
+            <p>
+                Find the right opportunities and connect with the right people.
+                Let intelligent resume analysis and smart job matching
+                make your recruitment journey easier.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    <span class="feature-icon">✦</span>
+                    <div>
+                        <h3>AI Resume Analysis</h3>
+                        <p>Analyze skills and discover candidate strengths.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">⌕</span>
+                    <div>
+                        <h3>Smart Job Matching</h3>
+                        <p>Connect the right talent with the right jobs.</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <div>
+                        <h3>Better Opportunities</h3>
+                        <p>Make your next career move with confidence.</p>
+                    </div>
+                </div>
+
             </div>
 
-            <h1>Welcome back</h1>
-            <p class="sub">Sign in to review your candidates and open roles.</p>
+        </div>
 
+        <div class="brand-footer">
+            © 2026 SmartHire. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+    <section class="form-section">
+
+        <div class="form-container">
+
+            <!-- Mobile Logo -->
+            <div class="mobile-logo">
+                <img src="{{ url_for('static', filename='images/image.png') }}"
+                     alt="SmartHire Logo">
+
+                <span>Smart<span>Hire</span></span>
+            </div>
+
+
+            <!-- Heading -->
+            <div class="form-heading">
+
+                <span class="form-tag">WELCOME BACK</span>
+
+                <h2>Sign in to your account</h2>
+
+                <p>
+                    Enter your credentials to continue to SmartHire.
+                </p>
+
+            </div>
+
+
+            <!-- Flash Messages -->
             {% with messages = get_flashed_messages(with_categories=true) %}
-                {% for category, message in messages %}
-                    <div class="alert {{ category }}" role="alert">{{ message }}</div>
-                {% endfor %}
+                {% if messages %}
+                    <div class="flash-container">
+
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+                {% endif %}
             {% endwith %}
 
-            <form method="POST" id="login-form">
 
-                <div class="field">
-                    <label for="email">Email address</label>
+            <!-- Login Form -->
+            <form method="POST" id="loginForm">
+
+                <!-- Email -->
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
                     <input type="email"
                            id="email"
                            name="email"
-                           placeholder="you@company.com"
+                           placeholder="Enter your email address"
                            autocomplete="email"
                            autofocus
                            required>
+
                 </div>
 
-                <div class="field">
+
+                <!-- Password -->
+                <div class="input-group">
+
                     <label for="password">Password</label>
-                    <div class="input-wrap">
+
+                    <div class="password-box">
+
                         <input type="password"
                                id="password"
                                name="password"
                                placeholder="Enter your password"
                                autocomplete="current-password"
                                required>
+
                         <button type="button"
-                                class="toggle-pw"
-                                id="toggle-pw"
+                                class="toggle-password"
+                                id="togglePassword"
                                 aria-label="Show password"
-                                aria-pressed="false">Show</button>
+                                aria-pressed="false">
+                            Show
+                        </button>
+
                     </div>
+
                 </div>
 
-                <button type="submit" class="submit" id="submit-btn">Sign in</button>
+
+                <!-- Submit Button -->
+                <button type="submit" class="login-btn" id="loginBtn">
+
+                    <span>Sign In</span>
+                    <span class="arrow">→</span>
+
+                </button>
 
             </form>
 
-            <p class="switch">New to SmartHire?
-                <a href="{{ url_for('auth.register') }}">Create an account</a>
+
+            <!-- Register Link -->
+            <div class="register-link">
+
+                Don't have an account?
+
+                <a href="{{ url_for('auth.register') }}">
+                    Create an account
+                </a>
+
+            </div>
+
+
+            <p class="terms">
+                Secure login to your SmartHire account.
             </p>
 
         </div>
-    </main>
+
+    </section>
 
 </div>
 
