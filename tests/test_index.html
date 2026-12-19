@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartHire · AI Resume Scanner &amp; Job Recommendation System</title>
+    <meta name="description" content="Find the right job with intelligent resume analysis.">
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/image.png') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- SmartHire icon (drawn in code, no image file) -->
+
+
+    <header class="nav">
+        <div class="container nav-inner">
+            <a href="/" class="logo" aria-label="SmartHire home">
+                <img src="{{ url_for('static', filename='images/image.png') }}" alt="SmartHire Logo" class="logo-img">
+                <span class="logo-name">Smart<span>Hire</span></span>
+            </a>
+
+            <nav class="nav-actions" aria-label="Account">
+                <a class="link" href="{{ url_for('auth.login') }}">Login</a>
+                <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <p class="hero-kicker">AI Resume Scanner &amp; Job Recommendation System</p>
+                    <h1>Find the right job with intelligent resume analysis.</h1>
+                    <p class="hero-sub">Upload your resume and SmartHire reads your skills and experience, then
+                        recommends the jobs that fit you best.</p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="{{ url_for('auth.register') }}">Create an account</a>
+                        <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Login</a>
+                    </div>
+                </div>
+
+                <div class="hero-art" aria-hidden="true">
+                    <svg width="210" height="210">
+                        <use href="#smarthire-icon" />
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- How it works -->
+        <section class="steps">
+            <div class="container">
+                <h2>How it works</h2>
+                <p class="section-sub">Three steps from resume to job matches.</p>
+
+                <ol class="step-list">
+                    <li class="step">
+                        <span class="step-num">1</span>
+                        <h3>Upload your resume</h3>
+                        <p>Add your resume to your SmartHire account.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-num">2</span>
+                        <h3>Get it analysed</h3>
+                        <p>The AI scans your resume and picks out your skills and experience.</p>
+                    </li>
+                    <li class="step">
+                        <span class="step-num">3</span>
+                        <h3>See matching jobs</h3>
+                        <p>Review job recommendations that fit your profile.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Call to action -->
+        <section class="cta">
+            <div class="container cta-inner">
+                <h2>Ready to find your match?</h2>
+                <a class="btn btn-gold" href="{{ url_for('auth.register') }}">Create an account</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© SmartHire</span>
+            <span>AI Resume Scanner &amp; Job Recommendation System</span>
+        </div>
+    </footer>
+
+</body>
+
+</html> 
