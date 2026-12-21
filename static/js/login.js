@@ -22,7 +22,6 @@ togglePassword.addEventListener("click", function () {
 });
 
 
-// Login Button Interaction
 document.getElementById("loginForm").addEventListener("submit", function () {
 
     const btn = document.getElementById("loginBtn");
