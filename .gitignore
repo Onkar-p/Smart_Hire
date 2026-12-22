@@ -63,3 +63,4 @@ dist/
 
 # Node Modules (if used later)
 node_modules/
+.vercel/
