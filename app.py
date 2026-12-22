@@ -4,9 +4,14 @@ from flask_login import LoginManager, login_required, current_user
 
 from config import Config
 from database.connection import db
+
 from models.user_model import User
+from models.profile_model import CandidateProfile
+
 from routes.auth_routes import auth
 from routes.resume_routes import resume_bp
+from routes.profile_routes import profile_bp
+
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -20,13 +25,16 @@ login_manager.init_app(app)
 login_manager.login_view = "auth.login"
 login_manager.login_message = "Please login to access this page."
 
+
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
 
 
-# Register authentication routes
+# Register blueprints (only once)
 app.register_blueprint(auth)
+app.register_blueprint(resume_bp)
+app.register_blueprint(profile_bp)
 
 
 @app.route("/")
@@ -86,7 +94,10 @@ def db_test():
     }
 
 
-app.register_blueprint(resume_bp)
+# Create database tables
+with app.app_context():
+    db.create_all()
+
 
 if __name__ == "__main__":
     app.run(debug=True)
